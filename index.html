@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Masa Sekolah - SMK AS-SYAFI'IYAH</title>
+    
+    <!-- PUSTAKA ANIMASI BERGERAK SAAT DI-SCROLL (AOS) -->
+    <link href="https://unpkg.com" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0b0f19; 
+            color: #f1f5f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        nav .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #38bdf8; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* ========================================================
+           1. BAGIAN VIDEO UTAMA (CINEMA WIDE SCREEN DI PC/LAPTOP)
+           ======================================================== */
+        .hero-video-container {
+            position: relative;
+            width: 100%;
+            height: 100vh; 
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover; 
+            z-index: 1;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.5) 0%, rgba(11, 15, 25, 0.85) 100%);
+            z-index: 2;
+        }
+
+        /* TEKS DI TENGAH VIDEO */
+        .teks-tengah-video {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .teks-tengah-video p {
+            font-size: 18px;
+            color: #38bdf8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+        }
+
+        .teks-tengah-video h1 {
+            font-family: 'Arial Black', Impact, sans-serif;
+            font-size: 55px; 
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: 1.5px;
+            text-shadow: 0 10px 40px rgba(0,0,0,0.9);
+        }
+
+        /* HEADLINE UTAMA SEKSI GALERI */
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 40px;
+            border-left: 5px solid #38bdf8;
+            padding-left: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========================================================
+           2. SEKSI GALERI FOTO JPG (KONSISTEN BERJAJAR 2 KE BAWAH)
+           ======================================================== */
+        .seksi-galeri {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px 100px 20px;
+        }
+
+        .grid-foto-kenangan {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Tetap terkunci jajar 2 ke bawah */
+            gap: 30px; 
+        }
+
+        .kotak-foto {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            background-color: #1e293b;
+            aspect-ratio: 4 / 3; 
+        }
+
+        .kotak-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .info-foto {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(to top, rgba(11, 15, 25, 0.95) 0%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            z-index: 2;
+        }
+
+        .info-foto h4 {
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+
+        .info-foto p {
+            font-size: 13px;
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+
+        .kotak-foto:hover img {
+            transform: scale(1.06);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: #070a12;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #475569;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* RESPONSIVITAS HP */
+        @media (max-width: 768px) {
+            nav { padding: 15px 5%; }
+            nav .logo { font-size: 14px; }
+            .teks-tengah-video h1 { font-size: 32px; }
+            .teks-tengah-video p { font-size: 14px; letter-spacing: 3px; }
+            .grid-foto-kenangan { gap: 15px; } 
+            .section-title { font-size: 22px; }
+            .info-foto h4 { font-size: 14px; }
+            .info-foto p { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- JUDUL ATAS WEBSITE -->
+    <nav>
+        <div class="logo">MEMORY MASA SEKOLAH SMK AS-SYAFI'IYAH</div>
+    </nav>
+
+    <!-- [VIDEO LEBAR & TEKS DALAM VIDEO] -->
+    <div class="hero-video-container">
+        <video autoplay muted loop playsinline>
+            <source src="masa.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        
+        <div class="teks-tengah-video">
+            <p data-aos="fade-down" data-aos-duration="1000">Kilas Balik Kenangan</p>
+            <h1 data-aos="zoom-in" data-aos-duration="1200">SMK AS-SYAFI'IYAH</h1>
+        </div>
+    </div>
+
+    <!-- [SEKSI GALERI FOTO - BERJAJAR 2 KE BAWAH SAMPAI 10] -->
+    <section class="seksi-galeri">
+        <h2 class="section-title" data-aos="fade-right" data-aos-duration="1000">Galeri Foto Masa Sekolah</h2>
+        
+        <div class="grid-foto-kenangan">
+            
+            <!-- Jajaran 1 -->
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="joko.jpg" alt="Foto 1">
+                <div class="info-foto"><h4>Momen Foto 1</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="jokowi.jpg" alt="Foto 2">
+                <div class="info-foto"><h4>Momen Foto 2</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+
+            <!-- Jajaran 2 -->
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="rans.jpg" alt="Foto 3">
+                <div class="info-foto"><h4>Momen Foto 3</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="dudu.jpg" alt="Foto 4">
+                <div class="info-foto"><h4>Momen Foto 4</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+
+            <!-- Jajaran 3 -->
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="lolo.jpg" alt="Foto 5">
+                <div class="info-foto"><h4>Momen Foto 5</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="koko.jpg" alt="Foto 6">
+                <div class="info-foto"><h4>Momen Foto 6</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+
+            <!-- Jajaran 4 -->
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="haha.jpg" alt="Foto 7">
+                <div class="info-foto"><h4>Momen Foto 7</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="foto8.jpg" alt="Foto 8">
+                <div class="info-foto"><h4>Momen Foto 8</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+
+            <!-- Jajaran 5 (Genap 10 Foto) -->
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="foto9.jpg" alt="Foto 9">
+                <div class="info-foto"><h4>Momen Foto 9</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+            <div class="kotak-foto" data-aos="fade-up" data-aos-duration="1000">
+                <img src="foto10.jpg" alt="Foto 10">
+                <div class="info-foto"><h4>Momen Foto 10</h4><p>Cerita indah masa SMK</p></div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SMK AS-SYAFI'IYAH Memory Website. Dibuat dengan penuh kenangan indah.</p>
+    </footer>
+
+    <script src="https://unpkg.com"></script>
+    <script>
+        AOS.init({
+            once: false,
+            mirror: true
